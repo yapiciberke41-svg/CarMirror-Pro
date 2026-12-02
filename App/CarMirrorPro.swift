@@ -39,6 +39,7 @@ struct ContentView: View {
                     })
                 }
             }.buttonStyle(.borderedProminent)
+            ExternalDisplayProbe()
             Text("Bu prototip yalnızca ekran yakalamayı test eder. CarPlay aktarımı henüz uygulanmadı.").font(.footnote).multilineTextAlignment(.center)
         }.padding()
     }
