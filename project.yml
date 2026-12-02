@@ -1,0 +1,15 @@
+name: CarMirrorPro
+options:
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  CarMirrorPro:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.carmirrorpro.prototype
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
