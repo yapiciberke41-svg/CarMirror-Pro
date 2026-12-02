@@ -1,0 +1,21 @@
+name: Build unsigned IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project CarMirrorPro.xcodeproj -scheme CarMirrorPro -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedData build CODE_SIGNING_ALLOWED=NO build
+      - run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CarMirrorPro.app Payload/
+          zip -qr CarMirrorPro-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CarMirrorPro-unsigned
+          path: CarMirrorPro-unsigned.ipa
